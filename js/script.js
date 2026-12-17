@@ -15,7 +15,8 @@ let createlist=()=>{
     create_li.prepend(checkbox)
     // ==================
     checkbox.addEventListener("click",()=>{
-        create_li.innerHTML=`<del>${input_value}</del>`
+        create_li.style.textDecorationLine = "line-through";
+        console.log("no error")
     })
     // =============
     let delBtn=document.createElement("button")
