@@ -2,5 +2,11 @@
     display: flex;
     gap: 30px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between;}
+    #tASK_MAIN{
+    margin-bottom: 0px;
+    margin-block-end: 0px;
+}
+.complete_task{
+    text-decoration: line-through;
 }
