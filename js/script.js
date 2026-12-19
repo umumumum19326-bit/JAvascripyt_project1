@@ -59,11 +59,6 @@ let createlist = () => {
             let progress_bar = document.getElementById("progress_bar")
             progress_bar.style.width = `${progress_value}%`
             progress_bar.innerText = `${progress_value}%`
-
-
-
-
-
         }
         else {
             span1.classList.remove("complete_task")
@@ -119,16 +114,11 @@ let createlist = () => {
             progress_bar.style.width = `${progress_value}%`
             progress_bar.innerText = `${progress_value}%`
         }
-
-
-
     })
 
     task_main.append(create_li)
     input1.value = "";
 
-
-    // ================
     let tatal_value = document.querySelectorAll("#tASK_MAIN li").length;
 
     Total_tasks.innerText = tatal_value
@@ -138,6 +128,12 @@ let createlist = () => {
     let pending_value = tatal_value - completed_value
     Pending_Tasks.innerText = pending_value
     // ========== updating progress bar
+    let progress_value = completed_value / tatal_value * 100;
+    progress_value = Math.round(progress_value)
+    let progress_bar = document.getElementById("progress_bar")
+    progress_bar.style.width = `${progress_value}%`
+    progress_bar.innerText = `${progress_value}%`
+
     // =============
 
 
