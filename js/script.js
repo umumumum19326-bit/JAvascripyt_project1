@@ -9,17 +9,11 @@ let Pending_Tasks = document.getElementById("pending_tasks")
 
 let createlist = () => {
 
-
-
-
     let input_value = input1.value;
-
-
     if (input_value == "") {
         alert("Please Enter some text");
         return;
     }
-
     // ==============
     // =====================
     let create_li = document.createElement("li");
@@ -41,45 +35,17 @@ let createlist = () => {
             span1.classList.add("complete_task")
 
             //    ====== updating counter
-            let completed_value = document.querySelectorAll("#tASK_MAIN li div span.complete_task").length
-            Completed_Tasks.innerText = completed_value
-            //    =============
-            let tatal_value = document.querySelectorAll("#tASK_MAIN li").length;
-            console.log(tatal_value)
-
-            let pending_value = tatal_value - completed_value
-            Pending_Tasks.innerText = pending_value
-
-
-
-            // Pending_Tasks.innerText=pending_value
+            mainTaskUpdate()
             // ========== updating progress bar
-            let progress_value = completed_value / tatal_value * 100;
-            progress_value = Math.round(progress_value)
-            let progress_bar = document.getElementById("progress_bar")
-            progress_bar.style.width = `${progress_value}%`
-            progress_bar.innerText = `${progress_value}%`
+            progressBarUpdate()
+
         }
         else {
             span1.classList.remove("complete_task")
             // ========= updatting counter
-            let completed_value = document.querySelectorAll("#tASK_MAIN li div span.complete_task").length
-            Completed_Tasks.innerText = completed_value
-            //    =============
-            let tatal_value = document.querySelectorAll("#tASK_MAIN li").length;
-            console.log(tatal_value)
-
-            let pending_value = tatal_value - completed_value
-            Pending_Tasks.innerText = pending_value
+            mainTaskUpdate()
             // ========== updating progress bar
-
-            let progress_value = completed_value / tatal_value * 100;
-            progress_value = Math.round(progress_value)
-            let progress_bar = document.getElementById("progress_bar")
-            progress_bar.style.width = `${progress_value}%`
-            progress_bar.innerText = `${progress_value}%`
-
-
+            progressBarUpdate()
         }
 
     })
@@ -92,6 +58,15 @@ let createlist = () => {
     delBtn.addEventListener("click", () => {
         create_li.remove()
         // ======== updating counter
+        mainTaskUpdate()
+        // ========== updating progress bar
+        progressBarUpdate()
+    })
+
+    task_main.append(create_li)
+    input1.value = "";
+
+    let mainTaskUpdate = () => {
         let completed_value = document.querySelectorAll("#tASK_MAIN li div span.complete_task").length
         Completed_Tasks.innerText = completed_value
         //    =============
@@ -100,12 +75,15 @@ let createlist = () => {
 
         let pending_value = tatal_value - completed_value
         Pending_Tasks.innerText = pending_value
+    }
+    let progressBarUpdate = () => {
         // ========== updating progress bar
+        let tatal_value = document.querySelectorAll("#tASK_MAIN li").length;
+        let completed_value = document.querySelectorAll("#tASK_MAIN li div span.complete_task").length
 
         if (tatal_value == 0) {
             progress_bar.style.width = 0 + "%"
             progress_bar.innerText = 0 + "%"
-
         }
         else {
             let progress_value = completed_value / tatal_value * 100;
@@ -114,35 +92,11 @@ let createlist = () => {
             progress_bar.style.width = `${progress_value}%`
             progress_bar.innerText = `${progress_value}%`
         }
-    })
-
-    task_main.append(create_li)
-    input1.value = "";
-
-    let tatal_value = document.querySelectorAll("#tASK_MAIN li").length;
-
-    Total_tasks.innerText = tatal_value
-
-    // =============
-    let completed_value = document.querySelectorAll("#tASK_MAIN li div span.complete_task").length
-    let pending_value = tatal_value - completed_value
-    Pending_Tasks.innerText = pending_value
+    }
+    mainTaskUpdate()
     // ========== updating progress bar
-    let progress_value = completed_value / tatal_value * 100;
-    progress_value = Math.round(progress_value)
-    let progress_bar = document.getElementById("progress_bar")
-    progress_bar.style.width = `${progress_value}%`
-    progress_bar.innerText = `${progress_value}%`
-
-    // =============
-
-
-
-
+    progressBarUpdate()
 }
-
-
-
 
 addListbtn.addEventListener("click", createlist)
 
